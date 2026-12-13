@@ -41,6 +41,8 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
 ["kernel"."prelink"]
 # The OS profile's policy is calibrated for another board; this board ships its own
 # copy, mounted from package/ at kits/<kit>, and grows as prelink reports sites it lacks.
+"tool" = "scripts/prelink-logged.py"
+# that wrapper runs kits/XnuPrelink/emit_prelink.py and dumps the full record
 "regression_policy" = "kits/chenfeng27/prelink-regression.json"
 
 ["firmware"]
