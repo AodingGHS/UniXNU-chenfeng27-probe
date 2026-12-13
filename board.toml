@@ -26,7 +26,6 @@ include = ["ArmDTPlatform", "XnuPrelink"]
 "defconfig" = "chenfeng27_defconfig"
 "archives" = [
   "component:ArmDTPlatform",
-  "component:ArmCpu",
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",
   "build-libpthread-kernel.py",
