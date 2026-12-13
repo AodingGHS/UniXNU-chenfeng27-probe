@@ -24,6 +24,8 @@ for index, argument in enumerate(sys.argv[1:]):
     elif argument.startswith('--output='):
         output = Path(argument.split('=', 1)[1])
 
+# The stock tool imports its sibling package `native_prelink`, so its directory has to be importable.
+sys.path.insert(0, str(STOCK.parent))
 spec = importlib.util.spec_from_file_location('emit_prelink', STOCK)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
