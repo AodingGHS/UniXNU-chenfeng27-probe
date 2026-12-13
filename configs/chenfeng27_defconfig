@@ -11,3 +11,5 @@ CONFIG_XNU_NATIVE_ARCH_TIMER=y
 # that compiles and links for arm64e.
 # CONFIG_XNU_NATIVE_UFS is not set
 # CONFIG_XNU_NATIVE_ADRENO is not set
+# arm64_platform_sleep_hook, which the reused SM8550 ArmCpu driver needs.
+CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/platform-sleep-stub/libPlatformSleepStub.a"
