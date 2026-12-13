@@ -1,2 +1,7 @@
-# Device-specific XNU patches, applied after the arch and OS series.
-# Empty: this board needs no source change of its own yet.
+# Device-specific XNU patches, applied after the arch, SoC and OS series.
+#
+# sheng-platform-sleep.patch defines arm64_platform_sleep_hook in osfmk/arm64/cpu.c.
+# The reused SM8550 ArmCpu driver references that symbol, and the SM8550 SoC series
+# does not carry it (it lives in the sheng device series). Borrowed verbatim for this
+# diagnostic stand-in; a real SM8635 port must supply its own platform-sleep glue.
+sheng-platform-sleep.patch
