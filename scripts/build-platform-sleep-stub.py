@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Provide arm64_platform_sleep_hook for a kernel-only diagnostic build.
+"""Define arm64_platform_sleep_hook inside the archive that references it.
 
-The reused SM8550 ArmCpu driver assigns into this pointer, so the symbol must exist at link
+The reused SM8550 ArmCpu driver assigns into this pointer, so the symbol has to exist at link
 time. On the sheng board the definition comes from a device XNU patch that does not apply to
-this arm64e tree, so this recipe compiles the definition on its own. A real SM8635 port must
-replace it with its own platform sleep glue.
+this arm64e tree. The RELEASE reference build links its own archive list and does not pick up
+CONFIG_XNU_EXTRA_LD_ARCHIVES, but it does link build/armcpu/libArmCpu.a, so put the definition
+there. A real SM8635 port must supply its own platform sleep glue instead.
 """
 import subprocess
 from pathlib import Path
@@ -18,11 +19,17 @@ source.write_text(
     '// Diagnostic stand-in for the board platform sleep hook.\n'
     'typedef int boolean_t;\n'
     'void (*arm64_platform_sleep_hook)(boolean_t) = 0;\n')
+object_file = OUT / 'PlatformSleepStub.o'
 subprocess.check_call(['xcrun', '--sdk', 'iphoneos', 'clang', '-arch', 'arm64e', '-mkernel',
                        '-miphoneos-version-min=27.0', '-Os', '-c', str(source),
-                       '-o', str(OUT / 'PlatformSleepStub.o')], timeout=120)
-archive = OUT / 'libPlatformSleepStub.a'
-archive.unlink(missing_ok=True)
-subprocess.check_call(['xcrun', 'ar', 'rcs', str(archive), str(OUT / 'PlatformSleepStub.o')],
-                      timeout=120)
-print(f'platform sleep stub: {archive}')
+                       '-o', str(object_file)], timeout=120)
+
+armcpu = ROOT / 'build/armcpu/libArmCpu.a'
+if armcpu.is_file():
+    subprocess.check_call(['xcrun', 'ar', 'rcs', str(armcpu), str(object_file)], timeout=120)
+    print(f'appended the platform sleep stub to {armcpu}')
+else:
+    fallback = OUT / 'libPlatformSleepStub.a'
+    fallback.unlink(missing_ok=True)
+    subprocess.check_call(['xcrun', 'ar', 'rcs', str(fallback), str(object_file)], timeout=120)
+    print(f'ArmCpu archive missing; built {fallback} instead')
