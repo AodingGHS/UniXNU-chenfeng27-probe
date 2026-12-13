@@ -11,7 +11,10 @@
 [components]
 # The device include replaces the arch list: keep XnuPrelink, or kits/XnuPrelink is missing
 # from the assembled tree and the prelink step cannot run.
-include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
+# ArmCpu is intentionally absent: the RELEASE reference build links its own archive list and
+# does not carry CONFIG_XNU_EXTRA_LD_ARCHIVES, so its arm64_platform_sleep_hook reference cannot
+# be satisfied. This repository only needs a kernel that compiles, links and prelinks.
+include = ["ArmDTPlatform", "XnuPrelink"]
 
 ["userdata"]
 # TODO: real GPT geometry. Read-only on the device before any write, never a guess.
@@ -27,7 +30,6 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",
   "build-libpthread-kernel.py",
-  "build-platform-sleep-stub.py",
   # The prelink step reads a symbol-bearing RELEASE kernel for the fileset reference.
   "fileset-reference-logged.py --tree .",
 ]
