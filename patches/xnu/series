@@ -1,5 +1,6 @@
 # Device-specific XNU patches, applied after the arch, SoC and OS series.
-# Empty: this diagnostic stand-in needs no source change. arm64_platform_sleep_hook,
-# which the reused SM8550 ArmCpu driver needs, is provided by a stub archive instead
-# (scripts/build-platform-sleep-stub.py) because the sheng patch for it does not apply
-# to the arm64e tree.
+#
+# chenfeng-kernel-stack-shift.patch publishes unixnu_kernel_stack_shift, which XnuPrelink's
+# reviewed site for the 24A446 profile requires. Without it the prelink step rejects the build
+# and --allow-missing does not cover reviewed sites.
+chenfeng-kernel-stack-shift.patch
