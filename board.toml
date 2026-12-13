@@ -35,12 +35,13 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
   "fileset-reference-logged.py --tree .",
 ]
 "config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
-["kernel"."prelink"]
-# The OS profile's policy is calibrated for another board; this board ships its own copy,
-# mounted from package/ at kits/<kit>, and grows as prelink reports sites it lacks.
-"regression_policy" = "kits/chenfeng27/prelink-regression.json"
 
 "patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+["kernel"."prelink"]
+# The OS profile's policy is calibrated for another board; this board ships its own
+# copy, mounted from package/ at kits/<kit>, and grows as prelink reports sites it lacks.
+"regression_policy" = "kits/chenfeng27/prelink-regression.json"
 
 ["firmware"]
 # TODO: this board boots the existing Mu-chenfeng UEFI image; no DSC/fd is built for it yet.
