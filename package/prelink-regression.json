@@ -1,10 +1,7 @@
 {
   "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
-  "description": "chenfeng27 diagnostic stand-in. Calibrated from the prelink record of this board's native 4 KiB arm64e kernel against the 24A446 baseline: every missing/stubbed site below was observed once on this kernel. Re-derive before any release; the site list is kernel-layout specific.",
-  "required_original_branches": [
-    "__ZN25IOMobileFramebufferLegacyC2EPK11OSMetaClass",
-    "__ZN11IOHIDDevice10handleOpenEP9IOServicejPv"
-  ],
+  "description": "chenfeng27 diagnostic stand-in. Calibrated from the prelink record of this board's native 4 KiB arm64e kernel against the 24A446 baseline: every missing/stubbed site below was observed once on this kernel. required_original_branches is empty because this kernel does not retain the two Apple branch relocations the profile names (IOMobileFramebufferLegacy's constructor and IOHIDDevice::handleOpen); re-derive both lists before any release, they are kernel-layout specific.",
+  "required_original_branches": [],
   "missing": {
     "com.apple.driver.AppleARMPlatform": {
       "0xfffffe0007f056e0": 1,

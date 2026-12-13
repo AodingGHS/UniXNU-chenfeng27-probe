@@ -44,6 +44,10 @@ finally:
                     for target, count in sorted(targets.items()):
                         original = hex((int(target, 16) - slide) & ((1 << 64) - 1))
                         print(f'{kind}\t{owner}\t{original}\t{count}')
+            branches = data.get('native_original_branches') or []
+            print(f'===== native_original_branches: {len(branches)} =====')
+            for entry in branches:
+                print('branch\t' + str(entry.get('symbol')))
             print('===== end of prelink record =====')
         else:
             print(f'prelink record not written: {record}')
