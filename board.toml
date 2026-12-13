@@ -29,7 +29,7 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
   "build-libpthread-kernel.py",
   "build-platform-sleep-stub.py",
   # The prelink step reads a symbol-bearing RELEASE kernel for the fileset reference.
-  "build-fileset-release-reference.py --tree . --lto",
+  "fileset-reference-logged.py --tree . --lto",
 ]
 "config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
 "patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
